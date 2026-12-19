@@ -3,61 +3,124 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hikari — Native Live Wallpapers for macOS</title>
-  <meta name="description" content="Open-source macOS live wallpaper engine with shared hardware decoding, 9 built-in + community Metal shaders, atmospheric particles, ScreenCaptureKit audio visualizer, and Sparkle 2 auto-updates." />
+  <title>Hikari v3.0 — Native Live Wallpapers for macOS</title>
+  <meta name="description" content="Open-source macOS live wallpaper engine with shared hardware decoding, 18 Metal shaders, FFT ScreenCaptureKit audio visualizer, Rules Engine, 3D LUTs, and Sparkle 2 updates." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="aurora-bg"></div>
   <main class="container">
+    <nav style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <div class="badge" style="margin:0;">Open Source · MIT · macOS 14+ · v3.0.0</div>
+      <button class="copy-btn" id="lang-btn" onclick="toggleLang()">EN</button>
+    </nav>
+
     <header class="hero">
-      <div class="badge">Open Source · MIT · macOS 14+ · v2.0.0</div>
       <h1>Hikari</h1>
-      <p class="subtitle">
-        Нативные живые обои для macOS: общий аппаратный декодер, 9 встроенных Metal-шейдеров + каталог комьюнити <code>.metal</code>, атмосферные частицы, системный аудио-визуализатор и автообновления Sparkle 2.
+      <p class="subtitle" data-ru="Нативные живые обои для macOS: общий GPU-декодер, 18 Metal-шейдеров (9 встроенных + 9 комьюнити), FFT аудио-визуализатор, Rules Engine, 3D LUT, мини-виджеты и Sparkle 2." data-en="Native macOS live wallpaper engine: shared GPU decoder, 18 Metal shaders (9 built-in + 9 community), FFT audio visualizer, Rules Engine, 3D LUTs, desktop widgets, and Sparkle 2.">
+        Нативные живые обои для macOS: общий GPU-декодер, 18 Metal-шейдеров (9 встроенных + 9 комьюнити), FFT аудио-визуализатор, Rules Engine, 3D LUT, мини-виджеты и Sparkle 2.
       </p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/Hikari-wallpapers/hikari-macos/releases/latest">Скачать DMG</a>
+        <a class="btn primary" href="https://github.com/Hikari-wallpapers/hikari-macos/releases/latest" data-ru="Скачать DMG" data-en="Download DMG">Скачать DMG</a>
         <a class="btn secondary" href="https://github.com/Hikari-wallpapers/hikari-macos">GitHub</a>
-        <a class="btn secondary" href="docs.html">Документация</a>
-        <a class="btn secondary" href="https://github.com/Hikari-wallpapers/hikari-catalog">Каталог шейдеров</a>
+        <a class="btn secondary" href="docs.html" data-ru="Документация" data-en="Docs">Документация</a>
+        <a class="btn secondary" href="https://github.com/Hikari-wallpapers/hikari-catalog" data-ru="Каталог" data-en="Catalog">Каталог</a>
       </div>
       <div class="brew-row">
         <pre class="brew"><code id="brew-cmd">brew tap Hikari-wallpapers/tap &amp;&amp; brew install --cask hikari</code></pre>
-        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('brew-cmd').innerText); this.innerText='Скопировано!'; setTimeout(()=>this.innerText='Копировать', 1600);">Копировать</button>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('brew-cmd').innerText); this.innerText='OK!'; setTimeout(()=>this.innerText=lang==='ru'?'Копировать':'Copy', 1400);" data-ru="Копировать" data-en="Copy">Копировать</button>
       </div>
     </header>
 
+    <section class="card" style="margin-bottom:28px; text-align:center;">
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button class="copy-btn" onclick="setDemo('aurora')">Aurora</button>
+        <button class="copy-btn" onclick="setDemo('cyber')">Cyber Grid</button>
+        <button class="copy-btn" onclick="setDemo('rings')">Orbital Rings</button>
+        <button class="copy-btn" onclick="setDemo('prism')">Prism Waves</button>
+      </div>
+      <canvas id="shader-demo" width="880" height="260" style="width:100%; height:220px; border-radius:12px; display:block;"></canvas>
+    </section>
+
     <section class="grid">
       <article class="card">
-        <h3>Общий GPU-декодер</h3>
-        <p>Один <code>AVQueuePlayer</code> на уникальное видео для всех мониторов — в 2–3× меньше нагрузки на GPU/RAM.</p>
+        <h3 data-ru="18 Metal-шейдеров" data-en="18 Metal Shaders">18 Metal-шейдеров</h3>
+        <p data-ru="9 встроенных сцен (120 fps) + 9 комьюнити .metal шейдеров в каталоге Discover и встроенный редактор с экспортом в MP4." data-en="9 built-in 120 fps scenes + 9 community .metal shaders in Discover, plus a built-in editor and MP4 Shader Recorder.">9 встроенных сцен (120 fps) + 9 комьюнити .metal шейдеров в каталоге Discover и встроенный редактор с экспортом в MP4.</p>
       </article>
       <article class="card">
-        <h3>9 + 5 Metal-шейдеров</h3>
-        <p>9 встроенных сцен (120 fps) + 5 комьюнити <code>.metal</code>-шейдеров прямо из каталога Discover (Prism Waves, Matrix Rain, Orbital Rings, Sunset Pulse, Northern Ember).</p>
+        <h3 data-ru="Rules Engine & Сцены" data-en="Rules Engine & Scenes">Rules Engine & Сцены</h3>
+        <p data-ru="Правила «Если → То» с логикой И/ИЛИ по реальному % батареи, ночи, мониторам и активному приложению." data-en="If → Then rules with AND/OR logic for real battery %, night time, monitors, and active apps.">Правила «Если → То» с логикой И/ИЛИ по реальному % батареи, ночи, мониторам и активному приложению.</p>
       </article>
       <article class="card">
-        <h3>Атмосферные частицы</h3>
-        <p>Лёгкий <code>CAEmitterLayer</code> поверх любых обоев: снег, дождь, светлячки, боке/пыль — 0% нагрузки при выключении или паузе.</p>
+        <h3 data-ru="FFT Audio Visualizer" data-en="FFT Audio Visualizer">FFT Audio Visualizer</h3>
+        <p data-ru="Реальный FFT (vDSP) через ScreenCaptureKit с разделением Bass/Mid/Treble, AGC и детектором бита." data-en="Real vDSP FFT over ScreenCaptureKit loopback with Bass/Mid/Treble bands, AGC, and beat detection.">Реальный FFT (vDSP) через ScreenCaptureKit с разделением Bass/Mid/Treble, AGC и детектором бита.</p>
       </article>
       <article class="card">
-        <h3>Live Preview 2.0</h3>
-        <p>Split-шторка «До / После», живой рендер видео и шейдеров, теплота, виньетка, Tint и оверлей часов.</p>
+        <h3 data-ru="3D LUT & Виджеты" data-en="3D LUT & Desktop Widgets">3D LUT & Виджеты</h3>
+        <p data-ru="Поддержка .cube 3D LUT, мини-виджеты CPU/RAM, погода Open-Meteo (поиск города) и Now Playing (Music/Spotify)." data-en=".cube 3D LUT grading, CPU/RAM metrics widget, Open-Meteo weather (city search), and Now Playing (Music/Spotify).">Поддержка .cube 3D LUT, мини-виджеты CPU/RAM, погода Open-Meteo (поиск города) и Now Playing (Music/Spotify).</p>
       </article>
       <article class="card">
-        <h3>ScreenCaptureKit Audio</h3>
-        <p>Реакция обоев на системный звук без микрофона (Spotify, Apple Music, браузер) с fallback на <code>AVAudioEngine</code>.</p>
+        <h3 data-ru="CLI, Raycast & ScreenSaver" data-en="CLI, Raycast & ScreenSaver">CLI, Raycast & ScreenSaver</h3>
+        <p data-ru="Управление через hikari://, скрипт hikari CLI, команды Raycast и синхронный 9-шейдерный скринсейвер." data-en="Control via hikari://, hikari CLI, Raycast commands, and a synced 9-shader macOS Screen Saver.">Управление через hikari://, скрипт hikari CLI, команды Raycast и синхронный 9-шейдерный скринсейвер.</p>
       </article>
       <article class="card">
-        <h3>Sparkle 2 &amp; Homebrew</h3>
-        <p>Подписанные EdDSA-обновления прямо из приложения, автообновляемый Cask, глобальные хоткеи, Shortcuts, <code>hikari://</code> и 9-шейдерный скринсейвер.</p>
+        <h3 data-ru="Sparkle 2, Safe Mode & iCloud" data-en="Sparkle 2, Safe Mode & iCloud">Sparkle 2, Safe Mode & iCloud</h3>
+        <p data-ru="Автообновления EdDSA, Homebrew Cask, крэш-защита Safe Mode, LRU-кэш и iCloud Drive синхронизация конфигов." data-en="EdDSA auto-updates, Homebrew Cask, crash-safe Safe Mode, LRU cache eviction, and iCloud Drive config sync.">Автообновления EdDSA, Homebrew Cask, крэш-защита Safe Mode, LRU-кэш и iCloud Drive синхронизация конфигов.</p>
       </article>
     </section>
 
-    <footer>
-      <span>© 2026 Hikari-wallpapers · MIT License</span>
-    </footer>
+    <footer><span>© 2026 Hikari-wallpapers · MIT License</span></footer>
   </main>
+
+  <script>
+    let lang = 'ru';
+    function toggleLang() {
+      lang = lang === 'ru' ? 'en' : 'ru';
+      document.getElementById('lang-btn').innerText = lang === 'ru' ? 'EN' : 'RU';
+      document.querySelectorAll('[data-ru]').forEach(el => { el.innerText = el.dataset[lang]; });
+    }
+    const canvas = document.getElementById('shader-demo');
+    const ctx = canvas.getContext('2d');
+    let mode = 'aurora', t = 0;
+    function setDemo(m) { mode = m; }
+    function draw() {
+      t += 0.025;
+      const w = canvas.width, h = canvas.height;
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      if (mode === 'aurora') { g.addColorStop(0, '#071128'); g.addColorStop(0.5, '#0f3d4c'); g.addColorStop(1, '#091428'); }
+      else if (mode === 'cyber') { g.addColorStop(0, '#0c041a'); g.addColorStop(1, '#260b3d'); }
+      else if (mode === 'rings') { g.addColorStop(0, '#081224'); g.addColorStop(1, '#102542'); }
+      else { g.addColorStop(0, '#10142e'); g.addColorStop(1, '#24123b'); }
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      if (mode === 'aurora' || mode === 'prism') {
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 8) {
+            const y = h * 0.5 + Math.sin(x * 0.008 + t + i * 1.4) * (35 + i * 12) + Math.cos(x * 0.004 - t * 0.8) * 18;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = mode === 'prism' ? `hsla(${(t * 40 + i * 70) % 360}, 90%, 65%, 0.55)` : (i % 2 === 0 ? 'rgba(49,233,129,0.5)' : 'rgba(91,192,190,0.45)');
+          ctx.lineWidth = 14; ctx.stroke();
+        }
+      } else if (mode === 'rings') {
+        for (let i = 1; i <= 6; i++) {
+          ctx.beginPath();
+          ctx.arc(w / 2 + Math.sin(t * 0.7) * 30, h / 2, i * 24 + Math.sin(t + i) * 6, t * (i % 2 ? 1 : -1), t * (i % 2 ? 1 : -1) + Math.PI * 1.4);
+          ctx.strokeStyle = `hsla(${170 + i * 22}, 85%, 65%, 0.7)`; ctx.lineWidth = 3; ctx.stroke();
+        }
+      } else {
+        ctx.strokeStyle = 'rgba(0,245,212,0.55)'; ctx.lineWidth = 1.5;
+        for (let i = -8; i <= 8; i++) {
+          ctx.beginPath(); ctx.moveTo(w / 2 + i * 22, h * 0.45); ctx.lineTo(w / 2 + i * 110, h); ctx.stroke();
+        }
+        for (let j = 0; j < 8; j++) {
+          const y = h * 0.45 + Math.pow(((j + (t * 0.8) % 1) / 8), 1.8) * h * 0.55;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
 </body>
 </html>
