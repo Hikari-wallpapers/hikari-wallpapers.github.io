@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hikari — Native Live Wallpapers for macOS</title>
+  <meta name="description" content="Open-source macOS live wallpaper engine with shared hardware decoding, 9 Metal shaders, ScreenCaptureKit audio visualizer, and Sparkle 2 auto-updates." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora-bg"></div>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Open Source · MIT · macOS 14+</div>
+      <h1>Hikari</h1>
+      <p class="subtitle">
+        Нативные живые обои для macOS: один общий аппаратный декодер, 9 процедурных Metal-шейдеров (120 fps), системный аудио-визуализатор и автообновления Sparkle 2.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Hikari-wallpapers/hikari-macos/releases/latest">Скачать DMG</a>
+        <a class="btn secondary" href="https://github.com/Hikari-wallpapers/hikari-macos">GitHub</a>
+        <a class="btn secondary" href="https://github.com/Hikari-wallpapers/hikari-catalog">Каталог</a>
+      </div>
+      <pre class="brew"><code>brew tap Hikari-wallpapers/tap &amp;&amp; brew install --cask hikari</code></pre>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Общий GPU-декодер</h3>
+        <p>Один <code>AVQueuePlayer</code> на уникальное видео для всех мониторов — в 2–3× меньше нагрузки на GPU/RAM.</p>
+      </article>
+      <article class="card">
+        <h3>9 Metal-шейдеров</h3>
+        <p>Aurora, Liquid Silk, Starfield, Nebula, Rain on Glass, Ocean Caustics, Fireflies, Cyber Grid, Minimal Waves + свои <code>.metal</code>.</p>
+      </article>
+      <article class="card">
+        <h3>Умная автопауза</h3>
+        <p>Per-display occlusion, Thermal State, батарея, Low Power Mode и список приложений-исключений.</p>
+      </article>
+      <article class="card">
+        <h3>Live Preview 2.0</h3>
+        <p>Split-шторка «До / После», живой рендер видео и шейдеров, теплота, виньетка, Tint и оверлей часов.</p>
+      </article>
+      <article class="card">
+        <h3>ScreenCaptureKit Audio</h3>
+        <p>Реакция обоев на системный звук без микрофона (Spotify, Apple Music, браузер) с fallback на <code>AVAudioEngine</code>.</p>
+      </article>
+      <article class="card">
+        <h3>Sparkle 2 &amp; .hikaripack</h3>
+        <p>Подписанные EdDSA-обновления прямо из приложения, глобальные хоткеи, Shortcuts, <code>hikari://</code> и скринсейвер.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 Hikari-wallpapers · MIT License</span>
+    </footer>
+  </main>
+</body>
+</html>
