@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hikari Docs — .metal Shaders, .hikaripack & URL Scheme</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora-bg"></div>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Documentation · v2.0.0</div>
+      <h1>Hikari Docs</h1>
+      <p class="subtitle">Руководство по созданию шейдеров, пакетов <code>.hikaripack</code>, автоматизации через <code>hikari://</code> и правил <code>Rules Engine</code>.</p>
+      <div class="actions">
+        <a class="btn secondary" href="index.html">← На главную</a>
+        <a class="btn primary" href="https://github.com/Hikari-wallpapers/hikari-catalog">Каталог шейдеров</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h3>1. Свой <code>.metal</code> шейдер</h3>
+        <p>Экспортируйте функции <code>fullscreenVertex</code> и <code>customFragment</code> с буфером <code>Uniforms</code> (<code>time</code>, <code>audioLevel</code>, <code>resolution</code>, <code>mouse</code>, <code>primary</code>, <code>secondary</code>, <code>accent</code>).</p>
+      </article>
+      <article class="card">
+        <h3>2. URL-схема <code>hikari://</code></h3>
+        <p><code>toggle</code>, <code>pause</code>, <code>resume</code>, <code>next</code>, <code>shuffle</code>, <code>mute</code>, <code>unmute</code>, <code>clean</code>, <code>set?name=...</code>, <code>playlist?name=...</code>, <code>preset?name=focus|night|cinema</code>.</p>
+      </article>
+      <article class="card">
+        <h3>3. Формат <code>.hikaripack</code></h3>
+        <p>JSON-архив версии 1 со структурой <code>item</code> (теги, overrides, таймкод обложки, shaderConfig) и опционально встроенным видео (Base64 до 120 МБ).</p>
+      </article>
+      <article class="card">
+        <h3>4. Rules Engine &amp; Сцены</h3>
+        <p>Комбинируйте фон, эффекты, 3D LUT <code>.cube</code>, частицы, часы и мини-виджеты в <code>HikariScene</code> и автоматизируйте по батарее, ночи, мониторам и активным приложениям.</p>
+      </article>
+    </section>
+
+    <footer><span>© 2026 Hikari-wallpapers · MIT License</span></footer>
+  </main>
+</body>
+</html>
